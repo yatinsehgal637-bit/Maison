@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON — Premium Fashion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">MAISON</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" class="back-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-left">
+    <button class="burger" id="burger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <a class="logo" href="#" onclick="showPage('home')">MAISON</a>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+    <li><a href="#" onclick="showPage('support')">Support</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <input type="text" id="navSearch" placeholder="Search…" />
+      <i class="fas fa-search"></i>
+    </div>
+    <button class="icon-btn" onclick="showPage('wishlist')" aria-label="Wishlist"><i class="fas fa-heart"></i><span class="badge" id="wishBadge">0</span></button>
+    <button class="icon-btn" onclick="showPage('cart')" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+    <button class="icon-btn" onclick="showPage('account')" aria-label="Account"><i class="fas fa-user"></i></button>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu"><i class="fas fa-times"></i></button>
+  <a onclick="showPage('home');closeMobileMenu()">Home</a>
+  <a onclick="showPage('shop');closeMobileMenu()">Shop</a>
+  <a onclick="showPage('wishlist');closeMobileMenu()">Wishlist</a>
+  <a onclick="showPage('cart');closeMobileMenu()">Cart</a>
+  <a onclick="showPage('account');closeMobileMenu()">Account</a>
+  <a onclick="showPage('support');closeMobileMenu()">Support</a>
+</div>
+<div class="overlay" id="overlay" onclick="closeMobileMenu()"></div>
+
+<!-- ========== PAGES ========== -->
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-sub">New Collection 2025</p>
+      <h1 class="hero-title">Define Your <em>Edge</em></h1>
+      <p class="hero-desc">Luxury streetwear curated for the bold. Wear what you stand for.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showPage('shop')">Shop Now</button>
+        <button class="btn-outline" onclick="document.getElementById('new-arrivals').scrollIntoView({behavior:'smooth'})">New Arrivals</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Hero Fashion" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterAndGo('T-Shirts')"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80" alt="Tops"/><span>Tops</span></div>
+      <div class="cat-card" onclick="filterAndGo('Jackets')"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80" alt="Jackets"/><span>Jackets</span></div>
+      <div class="cat-card" onclick="filterAndGo('Dresses')"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Dresses"/><span>Dresses</span></div>
+      <div class="cat-card" onclick="filterAndGo('Shoes')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Shoes"/><span>Shoes</span></div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section" id="new-arrivals">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="products-grid" id="newArrivalsGrid"></div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="promo-banner">
+    <div class="promo-text">
+      <p>Limited Time Offer</p>
+      <h2>Up to <span>50% OFF</span> on Selected Items</h2>
+      <button class="btn-gold" onclick="showPage('shop')">Grab the Deal</button>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section">
+    <h2 class="section-title">Best Sellers</h2>
+    <div class="products-grid" id="bestSellersGrid"></div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2>Join the Inner Circle</h2>
+    <p>Subscribe for exclusive drops, early access & style tips.</p>
+    <form class="news-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit" class="btn-gold">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h3>MAISON</h3><p>Premium fashion for the modern individual. Crafted with intention.</p>
+        <div class="socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div>
+      </div>
+      <div><h4>Shop</h4><a onclick="filterAndGo('T-Shirts')">Tops</a><a onclick="filterAndGo('Jackets')">Jackets</a><a onclick="filterAndGo('Dresses')">Dresses</a><a onclick="filterAndGo('Shoes')">Shoes</a></div>
+      <div><h4>Help</h4><a onclick="showPage('support')">Support</a><a href="#">Shipping Info</a><a href="#">Returns</a><a href="#">FAQ</a></div>
+      <div><h4>Company</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Sustainability</a></div>
+    </div>
+    <p class="footer-copy">© 2025 MAISON. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- SHOP PAGE -->
+<div id="page-shop" class="page">
+  <div class="shop-header"><h1>The Collection</h1></div>
+  <div class="shop-layout">
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <label>Category</label>
+        <select id="filterCat"><option value="">All</option><option>T-Shirts</option><option>Hoodies</option><option>Jackets</option><option>Jeans</option><option>Shoes</option><option>Dresses</option><option>Watches</option><option>Accessories</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Price Range</label>
+        <input type="range" id="filterPrice" min="0" max="500" value="500" oninput="document.getElementById('priceVal').textContent='$'+this.value" />
+        <span id="priceVal">$500</span>
+      </div>
+      <div class="filter-group">
+        <label>Min Rating</label>
+        <select id="filterRating"><option value="0">Any</option><option value="3">3+</option><option value="4">4+</option><option value="4.5">4.5+</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select id="filterSort"><option value="pop">Most Popular</option><option value="lth">Price: Low to High</option><option value="htl">Price: High to Low</option><option value="rated">Best Rated</option></select>
+      </div>
+      <button class="btn-gold full-width" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn-outline full-width" style="margin-top:8px" onclick="resetFilters()">Reset</button>
+    </aside>
+    <!-- PRODUCTS -->
+    <div class="shop-products">
+      <div class="shop-topbar">
+        <input type="text" id="shopSearch" placeholder="Search products…" oninput="applyFilters()" />
+        <span id="shopCount" class="shop-count"></span>
+      </div>
+      <div class="products-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div id="page-wishlist" class="page">
+  <div class="page-header"><h1>Wishlist</h1></div>
+  <div class="products-grid" id="wishlistGrid"></div>
+  <p id="wishlistEmpty" class="empty-msg" style="display:none">Your wishlist is empty. <button class="btn-gold" onclick="showPage('shop')">Browse Shop</button></p>
+</div>
+
+<!-- CART PAGE -->
+<div id="page-cart" class="page">
+  <div class="page-header"><h1>Shopping Bag</h1></div>
+  <div class="cart-layout">
+    <div id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+  </div>
+  <p id="cartEmpty" class="empty-msg" style="display:none">Your bag is empty. <button class="btn-gold" onclick="showPage('shop')">Start Shopping</button></p>
+</div>
+
+<!-- ACCOUNT PAGE -->
+<div id="page-account" class="page">
+  <div id="authSection">
+    <div class="auth-card glass">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+        <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <h2>Welcome Back</h2>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" required /></div>
+        <label class="check-label"><input type="checkbox" id="rememberMe" /> Remember Me</label>
+        <button type="submit" class="btn-gold full-width">Login</button>
+      </form>
+      <form id="signupForm" style="display:none" onsubmit="handleSignup(event)">
+        <h2>Create Account</h2>
+        <div class="form-group"><label>Name</label><input type="text" id="signupName" required /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="signupEmail" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="signupPass" minlength="6" required /></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="signupConfirm" required /></div>
+        <button type="submit" class="btn-gold full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+  <div id="dashSection" style="display:none">
+    <div class="dash-header">
+      <div class="dash-avatar" id="dashAvatar"></div>
+      <div><h2 id="dashName"></h2><p id="dashEmail"></p></div>
+      <button class="btn-outline" onclick="handleLogout()">Logout</button>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><h4>Orders</h4><p class="dash-num">3</p><span>Recent orders</span></div>
+      <div class="dash-card" onclick="showPage('wishlist')"><h4>Wishlist</h4><p class="dash-num" id="dashWish">0</p><span>Saved items</span></div>
+      <div class="dash-card" onclick="showPage('cart')"><h4>Cart</h4><p class="dash-num" id="dashCart">0</p><span>Items in bag</span></div>
+    </div>
+    <div class="section"><h3>Recently Viewed</h3><div class="products-grid" id="recentGrid"></div></div>
+  </div>
+</div>
+
+<!-- SUPPORT PAGE -->
+<div id="page-support" class="page">
+  <div class="page-header"><h1>Customer Support</h1></div>
+  <div class="support-grid">
+    <div class="support-card glass" onclick="showPage('support')"><i class="fas fa-phone"></i><h3>Call Us</h3><p>+1 800 MAISON</p><button class="btn-gold">Call Now</button></div>
+    <div class="support-card glass"><i class="fas fa-envelope"></i><h3>Email</h3><p>support@maison.com</p><button class="btn-gold" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">Email Us</button></div>
+    <div class="support-card glass"><i class="fas fa-comments"></i><h3>Live Chat</h3><p>Available 24/7</p><button class="btn-gold" onclick="openChat()">Start Chat</button></div>
+  </div>
+  <!-- FAQ -->
+  <section class="section faq-section">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does shipping take? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Standard shipping takes 5–7 business days. Express shipping takes 2–3 business days.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is your return policy? <i class="fas fa-chevron-down"></i></div><div class="faq-a">We offer free returns within 30 days of purchase for unworn items with original tags.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I track my order? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Once shipped, you'll receive a tracking number via email. Use it on our tracking page.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you ship internationally? <i class="fas fa-chevron-down"></i></div><div class="faq-a">Yes, we ship to over 80 countries. Shipping times vary by destination.</div></div>
+    </div>
+  </section>
+  <!-- CONTACT FORM -->
+  <section class="section" id="contactForm">
+    <h2 class="section-title">Contact Us</h2>
+    <form class="contact-form glass" onsubmit="submitSupport(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" required placeholder="Your name" /></div>
+        <div class="form-group"><label>Email</label><input type="email" required placeholder="Your email" /></div>
+      </div>
+      <div class="form-group"><label>Subject</label>
+        <select><option>Order Issue</option><option>Return / Exchange</option><option>Product Inquiry</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea rows="5" required placeholder="Describe your issue…"></textarea></div>
+      <button type="submit" class="btn-gold">Submit Complaint</button>
+    </form>
+  </section>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-widget glass" id="chatWidget" style="display:none">
+    <div class="chat-header"><span>MAISON Support</span><button onclick="closeChat()"><i class="fas fa-times"></i></button></div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()" />
+      <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="product-modal glass" id="productModal">
+    <button class="modal-close" onclick="closeModalBtn()"><i class="fas fa-times"></i></button>
+    <div class="modal-img-wrap"><img id="modalImg" src="" alt="" /></div>
+    <div class="modal-info">
+      <p class="modal-brand" id="modalBrand"></p>
+      <h2 id="modalName"></h2>
+      <div class="modal-price-row"><span class="modal-price" id="modalPrice"></span><span class="modal-old" id="modalOld"></span><span class="modal-disc" id="modalDisc"></span></div>
+      <p id="modalDesc"></p>
+      <div class="modal-row"><strong>Fabric:</strong><span id="modalFabric"></span></div>
+      <div class="modal-row"><strong>Fit:</strong><span id="modalFit"></span></div>
+      <div class="modal-sizes" id="modalSizes"></div>
+      <div class="modal-colors" id="modalColors"></div>
+      <div class="modal-qty">
+        <button onclick="changeQty(-1)">−</button><span id="modalQty">1</span><button onclick="changeQty(1)">+</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-gold" id="modalAddCart">Add to Bag</button>
+        <button class="btn-outline" id="modalAddWish">♡ Wishlist</button>
+      </div>
+      <div class="modal-meta">
+        <p><i class="fas fa-truck"></i> Free delivery on orders over $99</p>
+        <p><i class="fas fa-undo"></i> 30-day hassle-free returns</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
